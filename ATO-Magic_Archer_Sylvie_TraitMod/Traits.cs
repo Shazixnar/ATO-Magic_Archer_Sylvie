@@ -34,7 +34,7 @@ namespace TraitMod
             Character target,
             int auxInt,
             string auxString,
-            CardData castedCard)
+            Cards.CardRealtimeData castedCard)
         {
             switch(trait)
             {
@@ -59,7 +59,7 @@ namespace TraitMod
             Character target,
             int auxInt,
             string auxString,
-            CardData castedCard,
+            Cards.CardRealtimeData castedCard,
             string trait)
         {
             if (character == null || castedCard == null) return;
@@ -90,7 +90,7 @@ namespace TraitMod
             );
 
             // NPC sight 光环
-            NPC[] teamNPC = MatchManager.Instance.GetTeamNPC();
+            var teamNPC = MatchManager.Instance.GetTeamNPC();
             foreach (var npc in teamNPC)
             {
                 if (npc != null && npc.Alive)
@@ -104,7 +104,7 @@ namespace TraitMod
             Character target,
             int auxInt,
             string auxString,
-            CardData castedCard,
+            Cards.CardRealtimeData castedCard,
             string trait)
         {
             if (character == null || target == null || !target.Alive) return;
@@ -126,7 +126,7 @@ namespace TraitMod
             Character target,
             int auxInt,
             string auxString,
-            CardData castedCard,
+            Cards.CardRealtimeData castedCard,
             string trait)
         {
             if (character == null || castedCard == null) return;
@@ -152,11 +152,11 @@ namespace TraitMod
 
             // 生成卡牌
             string newCardId = "";
-            CardData newCard = null;
+            Cards.CardRealtimeData newCard = null;
             do
             {
-                int randPercent = MatchManager.Instance.GetRandomIntRange(0, 100, "trait", "");
-                int randIndex = MatchManager.Instance.GetRandomIntRange(0, Globals.Instance.CardListByType[Enums.CardType.Ranged_Attack].Count, "trait", "");
+                int randPercent = MatchManager.Instance.Random.GetRandomIntRange(0, 100, "trait", "");
+                int randIndex = MatchManager.Instance.Random.GetRandomIntRange(0, Globals.Instance.CardListByType[Enums.CardType.Ranged_Attack].Count, "trait", "");
                 string id = Globals.Instance.CardListByType[Enums.CardType.Ranged_Attack][randIndex];
                 id = Functions.GetCardByRarity(randPercent, Globals.Instance.GetCardData(id, false), false);
                 newCardId = MatchManager.Instance.CreateCardInDictionary(id, "", false);
@@ -191,7 +191,7 @@ namespace TraitMod
                 Character __3,               // target
                 int __4,                     // auxInt
                 string __5,                  // auxString
-                CardData __6,                // castedCard
+                Cards.CardRealtimeData __6,                // castedCard
                 Trait __instance)
             {
                 string trait = __1;
@@ -239,13 +239,13 @@ namespace TraitMod
             {
                 flag2 = true;
             }
-            if (_acId == "burn" && _type == "set" && !flag2 && __instance.TeamHaveTrait("sylviepowerfulenchantment"))
+            if (_acId == "burn" && _type == "set" && !flag2 && __instance.team.TeamHaveTrait("sylviepowerfulenchantment"))
             { // burn on enemy can recude 0.7% fire resistance and 0.3% pierce resistance per stack
                 __result.ResistModifiedPercentagePerStack = -0.7f;
                 __result.ResistModified3 = Enums.DamageType.Piercing;
                 __result.ResistModifiedPercentagePerStack3 = -0.3f;
             }
-            if (_acId == "chill" && _type == "set" && !flag2 && __instance.TeamHaveTrait("sylviepowerfulenchantment"))
+            if (_acId == "chill" && _type == "set" && !flag2 && __instance.team.TeamHaveTrait("sylviepowerfulenchantment"))
             { // chill on enemy can increase 1 piercing and cold damage received per 5 stack
                 __result.IncreasedDamageReceivedType = Enums.DamageType.Piercing;
                 __result.IncreasedDirectDamageChargesMultiplierNeededForOne = 5;
@@ -263,7 +263,7 @@ namespace TraitMod
             if (theEvent == Enums.EventActivation.Hitted && !__instance.IsHero && target != null && target.IsHero && target.HaveTrait("sylviepowerfulenchantment") && __instance.HasEffect("spark"))
             { // if NPC with spark is hit by hero with trait "sylviepowerfulenchantment"
                 // apply 15% of spark charges as Lightning damage
-                __instance.IndirectDamage(Enums.DamageType.Lightning, Functions.FuncRoundToInt((float)__instance.GetAuraCharges("spark") * 0.15f));
+                __instance.IndirectDamage(Enums.DamageType.Lightning, Functions.FuncRoundToInt((float)__instance.GetAuraCharges("spark") * 0.15f), null);
             }
         }
     }

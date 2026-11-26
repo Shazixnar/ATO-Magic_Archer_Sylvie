@@ -1,3 +1,9 @@
+# 2.0.11
+
+Update for the current game version (2026.11.26).
+
+**Fiery Shots**, **Frost Shots** and **Electric Shots** no longer vanish.
+
 # 2.0.10
 
 Fix a bug.
