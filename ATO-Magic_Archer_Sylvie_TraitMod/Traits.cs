@@ -260,11 +260,16 @@ namespace TraitMod
         [HarmonyPatch(typeof(Character), "SetEvent")]
         public static void SetEventPrefix(ref Character __instance, ref Enums.EventActivation theEvent, Character target = null)
         {
-            if (theEvent == Enums.EventActivation.Hitted && !__instance.IsHero && target != null && target.IsHero && target.HaveTrait("sylviepowerfulenchantment") && __instance.HasEffect("spark"))
-            { // if NPC with spark is hit by hero with trait "sylviepowerfulenchantment"
-                // apply 15% of spark charges as Lightning damage
-                __instance.IndirectDamage(Enums.DamageType.Lightning, Functions.FuncRoundToInt((float)__instance.GetAuraCharges("spark") * 0.15f), null);
+            if (theEvent == Enums.EventActivation.Hitted && !__instance.IsHero && target != null && target.IsHero && target.Alive)
+            { // NPC with spark is hit by hero with trait "sylviepowerfulenchantment"
+                // Sylvie level 3: Powerful Enchantment (source null, kept as-is)
+                if (target.HaveTrait("sylviepowerfulenchantment") && __instance.HasEffect("spark"))
+                {
+                    __instance.IndirectDamage(Enums.DamageType.Lightning, Functions.FuncRoundToInt((float)__instance.GetAuraCharges("spark") * 0.15f), null);
+                }
             }
         }
+        // Dynamic enchantment X damage (DttSpecialValues1/2 + AuracurseSetCharges) is
+        // patched centrally in Obeliskial Content so it applies to every hero/content mod.
     }
 }

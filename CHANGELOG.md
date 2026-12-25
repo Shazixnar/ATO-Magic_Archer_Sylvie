@@ -1,3 +1,30 @@
+# 2.0.15
+
+Ported to Across the Obelisk 1.8: rebuilt against the 1.8 assembly. `Character.IndirectDamage` gained a
+`bool ignoreBlock` parameter, so binaries built for 1.7.x fail to resolve the method at runtime
+(`MissingMethodException`, the battle then stalls on turn 1 with no cards drawn). No behaviour changes.
+Updated dependencies to Obeliskial Essentials 2.0.5 and Obeliskial Content 1.7.11.
+
+# 2.0.14
+
+Updated dependencies to Obeliskial Essentials 2.0.5 and Obeliskial Content 1.7.9.
+
+Reworked cards: the Electric / Fiery / Frost Shot line and Elemental Ammunitions are gone, replaced by Electric / Fiery / Frost Arrow plus their Target cards; the remaining ranged attack cards and enchantments were re-exported with the current Card Creator.
+
+# 2.0.13
+
+**Elemental Arrows** (Electric / Fiery / Frost) now deal dynamic elemental damage on hit instead of a fixed flat bonus. X equals the target's aura charges multiplied by the matching attack card's multiplier:
+
+- Electric Arrow: 10% / 15% / 20% of target spark charges (Lightning)
+- Fiery Arrow: 5% / 10% / 15% of target burn charges (Fire)
+- Frost Arrow: 15% / 20% / 25% of target chill charges (Cold)
+
+The damage now uses the game's native enchantment X-damage fields (`DttSpecialValues1` + `AuracurseSetCharges` + `AuraCurseSetted`), so description and damage are both produced by the vanilla engine and stay identical in the hand, discovery and card-detail UIs. The original flat "damage +2 / +1" holder bonus is preserved. The generic Harmony repair that supplies the `itemData`/`target` arguments the vanilla code forgets to pass now lives in Obeliskial Content, so this pattern is available to every enchantment made with ATO-Card-Creator and is no longer tied to this trait mod.
+
+# 2.0.12
+
+Repackaged with the latest build of the DLL. The archive uploaded previously still contained an outdated DLL, so this release simply ships the correct one. Mod content is unchanged.
+
 # 2.0.11
 
 Update for the current game version (2026.11.26).
